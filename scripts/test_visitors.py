@@ -50,22 +50,30 @@ class RefreshWindowTest(unittest.TestCase):
 
 
 class LedgerTest(unittest.TestCase):
-    def test_keeps_frozen_days_overwrites_fresh_days_and_drops_old_days(self):
+    def test_keeps_every_day_and_overwrites_fresh_days(self):
         old = {"salveendutt": {"visits": 99, "page_views": 99}, "gamodi": {"visits": 0, "page_views": 0}}
         frozen = {"salveendutt": {"visits": 7, "page_views": 9}, "gamodi": {"visits": 1, "page_views": 1}}
         stale = {"salveendutt": {"visits": 1, "page_views": 1}, "gamodi": {"visits": 0, "page_views": 0}}
         ledger = {"2026-11-01": old, "2026-12-10": frozen, "2026-12-20": stale}
         fresh = {"2026-12-20": [group("www.salveendutt.com", 5, 6)]}
-        result = visitors.update_ledger(ledger, fresh, SITES, day("2026-12-25"), 30)
-        self.assertEqual(list(result), ["2026-12-10", "2026-12-20"])
+        result = visitors.update_ledger(ledger, fresh, SITES)
+        self.assertEqual(list(result), ["2026-11-01", "2026-12-10", "2026-12-20"])
+        self.assertEqual(result["2026-11-01"]["salveendutt"]["visits"], 99)
         self.assertEqual(result["2026-12-20"]["salveendutt"], {"visits": 5, "page_views": 6})
-        totals = visitors.window_totals(result, SITES)
+
+    def test_window_totals_count_only_the_last_window_days(self):
+        ledger = {
+            "2026-11-25": {"salveendutt": {"visits": 99, "page_views": 99}},
+            "2026-11-26": {"salveendutt": {"visits": 7, "page_views": 9}, "gamodi": {"visits": 1, "page_views": 1}},
+            "2026-12-25": {"salveendutt": {"visits": 5, "page_views": 6}},
+        }
+        totals = visitors.window_totals(ledger, SITES, day("2026-12-25"), 30)
         self.assertEqual(totals["salveendutt"], {"visits": 12, "page_views": 15})
         self.assertEqual(totals["gamodi"], {"visits": 1, "page_views": 1})
 
     def test_site_added_later_counts_from_zero(self):
         ledger = {"2026-12-10": {"salveendutt": {"visits": 3, "page_views": 3}}}
-        totals = visitors.window_totals(ledger, SITES)
+        totals = visitors.window_totals(ledger, SITES, day("2026-12-10"), 30)
         self.assertEqual(totals["gamodi"], {"visits": 0, "page_views": 0})
 
 

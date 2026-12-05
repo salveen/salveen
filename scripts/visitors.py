@@ -90,12 +90,8 @@ def totals_by_site(groups, sites):
     return totals
 
 
-def update_ledger(ledger, groups_by_day, sites, today, window_days):
-    oldest_kept = today - datetime.timedelta(days=window_days - 1)
-    updated = {}
-    for day, numbers in ledger.items():
-        if datetime.date.fromisoformat(day) >= oldest_kept:
-            updated[day] = numbers
+def update_ledger(ledger, groups_by_day, sites):
+    updated = dict(ledger)
     for day, groups in groups_by_day.items():
         updated[day] = totals_by_site(groups, sites)
     ordered = {}
@@ -104,11 +100,14 @@ def update_ledger(ledger, groups_by_day, sites, today, window_days):
     return ordered
 
 
-def window_totals(ledger, sites):
+def window_totals(ledger, sites, today, window_days):
+    oldest = today - datetime.timedelta(days=window_days - 1)
     totals = {}
     for site in sites:
         totals[site["key"]] = {"visits": 0, "page_views": 0}
-    for numbers in ledger.values():
+    for day, numbers in ledger.items():
+        if datetime.date.fromisoformat(day) < oldest:
+            continue
         for site in sites:
             day_numbers = numbers.get(site["key"])
             if day_numbers:
@@ -120,7 +119,7 @@ def window_totals(ledger, sites):
 def build_outputs(ledger, config, now):
     today = now.date()
     since_date = datetime.date.fromisoformat(config["since"])
-    totals = window_totals(ledger, config["sites"])
+    totals = window_totals(ledger, config["sites"], today, config["window_days"])
     files = {}
     stats = {"updated_at": iso(now), "window_days": config["window_days"], "since": config["since"], "sites": {}}
     for site in config["sites"]:
@@ -164,7 +163,7 @@ def main():
     since_date = datetime.date.fromisoformat(config["since"])
     days = days_to_refresh(today, since_date)
     groups_by_day = fetch_days(token, account_id, days, now)
-    ledger = update_ledger(ledger, groups_by_day, config["sites"], today, config["window_days"])
+    ledger = update_ledger(ledger, groups_by_day, config["sites"])
     files = build_outputs(ledger, config, now)
 
     os.makedirs(args.out, exist_ok=True)
