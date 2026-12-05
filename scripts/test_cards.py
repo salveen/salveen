@@ -54,6 +54,7 @@ class CardTest(unittest.TestCase):
             self.assertIn("gamodi.ge", found)
             self.assertIn("MARKETPLACE · GEORGIA", found)
             self.assertIn("+4 today", found)
+            self.assertIn("updated 20 Dec, 18:17 UTC", found)
             image = root.find(SVG + "image")
             self.assertTrue(image.get("href").startswith("data:image/svg+xml;base64,"))
 

@@ -223,19 +223,9 @@ def render_card(site, totals, series, theme, now):
         )
 
     footer_y = HEIGHT - 14
-    if layout["axis"]:
-        out.append(
-            '<text x="%.1f" y="%d" font-family="%s" font-size="10.5" fill="%s">Cloudflare Web Analytics · updated %s, %s UTC</text>'
-            % (left, footer_y, MONO, colors["subtle"], short_date(now.date()), now.strftime("%H:%M"))
-        )
-    else:
-        out.append(
-            '<text x="%.1f" y="%d" font-family="%s" font-size="10.5" fill="%s">Cloudflare Web Analytics</text>'
-            % (left, footer_y, MONO, colors["subtle"])
-        )
-        out.append(
-            '<text x="%.1f" y="%d" text-anchor="end" font-family="%s" font-size="10.5" fill="%s">updated %s UTC</text>'
-            % (right, footer_y, MONO, colors["subtle"], now.strftime("%H:%M"))
-        )
+    out.append(
+        '<text x="%.1f" y="%d" font-family="%s" font-size="10.5" fill="%s">updated %s, %s UTC</text>'
+        % (left, footer_y, MONO, colors["subtle"], short_date(now.date()), now.strftime("%H:%M"))
+    )
     out.append("</svg>\n")
     return "".join(out)
