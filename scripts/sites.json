@@ -9,17 +9,17 @@
       "layout": "wide"
     },
     {
-      "key": "gamodi",
-      "domain": "gamodi.ge",
-      "kicker": "Marketplace · Georgia",
-      "layout": "left",
-      "tag": "Demo"
-    },
-    {
       "key": "toi",
       "domain": "tasteofindia.ge",
       "kicker": "Restaurant · Tbilisi",
-      "layout": "right"
+      "layout": "left"
+    },
+    {
+      "key": "gamodi",
+      "domain": "gamodi.ge",
+      "kicker": "Marketplace · Georgia",
+      "layout": "right",
+      "tag": "Demo"
     }
   ]
 }
