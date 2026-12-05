@@ -5,6 +5,8 @@ At **P&G**, my focus is on the architecture behind the scenes. I build GenAI pip
 
 Over at **WUT**, I'm pursuing my Ph.D. in Data Science. My research is dedicated to Large Temporal Models (LTMs) and exploring how we can leverage these architectures to advance the state-of-the-art in Time Series Classification.
 
+**After hours**, I ship my own products. Here are my portfolio and live projects.
+
 #### Explore my work
 
 <a href="https://salveendutt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salveen/salveen/output/salveendutt-dark.svg"><img src="https://raw.githubusercontent.com/salveen/salveen/output/salveendutt-light.svg" alt="salveendutt.com: visits in the last 30 days" width="100%"></picture></a>
