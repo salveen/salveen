@@ -61,6 +61,19 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(result["2026-11-01"]["salveendutt"]["visits"], 99)
         self.assertEqual(result["2026-12-20"]["salveendutt"], {"visits": 5, "page_views": 6})
 
+    def test_sampled_data_never_replaces_a_stored_exact_day(self):
+        exact = {"salveendutt": {"visits": 4, "page_views": 4}, "gamodi": {"visits": 0, "page_views": 0}}
+        sampled = [dict(group("www.salveendutt.com", 10, 10), avg={"sampleInterval": 10})]
+        result = visitors.update_ledger({"2026-12-05": exact}, {"2026-12-05": sampled, "2026-12-06": sampled}, SITES)
+        self.assertEqual(result["2026-12-05"]["salveendutt"]["visits"], 4)
+        self.assertEqual(result["2026-12-06"]["salveendutt"]["visits"], 10)
+
+    def test_exact_data_refreshes_a_stored_day(self):
+        stored = {"salveendutt": {"visits": 4, "page_views": 4}}
+        fresh = [dict(group("www.salveendutt.com", 6, 7), avg={"sampleInterval": 1})]
+        result = visitors.update_ledger({"2026-12-05": stored}, {"2026-12-05": fresh}, SITES)
+        self.assertEqual(result["2026-12-05"]["salveendutt"], {"visits": 6, "page_views": 7})
+
     def test_window_totals_count_only_the_last_window_days(self):
         ledger = {
             "2026-11-25": {"salveendutt": {"visits": 99, "page_views": 99}},

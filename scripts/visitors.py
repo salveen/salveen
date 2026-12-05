@@ -17,6 +17,7 @@ DAY_FIELD = """
   ) {{
     count
     sum {{ visits }}
+    avg {{ sampleInterval }}
     dimensions {{ requestHost }}
   }}
 """
@@ -90,9 +91,18 @@ def totals_by_site(groups, sites):
     return totals
 
 
+def is_sampled(groups):
+    for group in groups:
+        if group.get("avg", {}).get("sampleInterval", 1) > 1:
+            return True
+    return False
+
+
 def update_ledger(ledger, groups_by_day, sites):
     updated = dict(ledger)
     for day, groups in groups_by_day.items():
+        if day in updated and is_sampled(groups):
+            continue
         updated[day] = totals_by_site(groups, sites)
     ordered = {}
     for day in sorted(updated):
