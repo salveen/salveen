@@ -1,0 +1,25 @@
+{
+  "since": "2026-12-05",
+  "window_days": 30,
+  "sites": [
+    {
+      "key": "salveendutt",
+      "domain": "salveendutt.com",
+      "kicker": "Personal website",
+      "layout": "wide"
+    },
+    {
+      "key": "gamodi",
+      "domain": "gamodi.ge",
+      "kicker": "Marketplace · Georgia",
+      "layout": "left",
+      "tag": "Demo"
+    },
+    {
+      "key": "toi",
+      "domain": "tasteofindia.ge",
+      "kicker": "Restaurant · Tbilisi",
+      "layout": "right"
+    }
+  ]
+}
