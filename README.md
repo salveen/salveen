@@ -1,7 +1,7 @@
 ## 👋 Hi there, I'm Salveen
 **AI Engineer @ Procter & Gamble | PhD Candidate @ Warsaw University of Technology**
 
-At **P&G**, I build AI products end to end: the agents, the backend behind them and the interface people use.
+At **P&G**, I build AI products end to end: the agents, the backend behind them and the interface people use.  
 Over at **WUT**, I'm pursuing my Ph.D. in Data Science, researching time-series foundation models for classification.
 
 **After hours**, I build my own products. Here are my portfolio and live projects.
