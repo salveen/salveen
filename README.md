@@ -1,11 +1,11 @@
 ## 👋 Hi there, I'm Salveen
 **AI Engineer @ Procter & Gamble | PhD Candidate @ Warsaw University of Technology**
 
-At **P&G**, my focus is on the architecture behind the scenes. I build GenAI pipelines, agentic workflows, and the internal libraries that allow a global organization to scale and move faster. 
+At **P&G**, I build AI products end to end: the agents, the backend behind them and the interface people use.
 
-Over at **WUT**, I'm pursuing my Ph.D. in Data Science. My research is dedicated to Large Temporal Models (LTMs) and exploring how we can leverage these architectures to advance the state-of-the-art in Time Series Classification.
+Over at **WUT**, I'm pursuing my Ph.D. in Data Science, researching time-series foundation models for classification.
 
-**After hours**, I ship my own products. Here are my portfolio and live projects.
+**After hours**, I build my own products. Here are my portfolio and live projects.
 
 <a href="https://salveendutt.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/salveen/salveen/output/salveendutt-dark.svg"><img src="https://raw.githubusercontent.com/salveen/salveen/output/salveendutt-light.svg" alt="salveendutt.com: visits in the last 30 days" width="100%"></picture></a>
 
