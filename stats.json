@@ -1,0 +1,22 @@
+{
+  "updated_at": "2027-01-02T06:35:49Z",
+  "window_days": 30,
+  "since": "2026-12-05",
+  "sites": {
+    "salveendutt": {
+      "domain": "salveendutt.com",
+      "visits": 71,
+      "page_views": 71
+    },
+    "toi": {
+      "domain": "tasteofindia.ge",
+      "visits": 732,
+      "page_views": 1030
+    },
+    "gamodi": {
+      "domain": "gamodi.ge",
+      "visits": 79,
+      "page_views": 85
+    }
+  }
+}
